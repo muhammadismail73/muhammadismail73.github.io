@@ -1,0 +1,91 @@
+/* Colours: change these to restyle the whole site */
+:root {
+  --navy: #5084c1;
+  --accent: #0e7c7b;
+  --text: #27313d;
+  --muted: #5d6b7a;
+  --light: #d5e2f2;
+  --border: #dee2e7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.65;
+  background: #e5dede;
+  overflow-wrap: break-word;
+}
+.container { width: min(1040px, 100% - 40px); margin: 0 auto; }
+
+/* Navigation */
+.navbar { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--border); }
+.nav-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 0; }
+.logo { font-weight: 700; font-size: 1.2rem; color: var(--navy); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero { background: var(--navy); color: #fff; padding: 80px 0; }
+.hero-inner { display: flex; align-items: center; gap: 48px; }
+.avatar {
+  flex: 0 0 170px; height: 170px; width: 170px; border-radius: 50%;
+  display: grid; place-items: center; object-fit: cover;
+  background: var(--accent); border: 5px solid rgba(255,255,255,0.2);
+  font-size: 3rem; font-weight: 700;
+}
+.eyebrow { color: #8fd6d4; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin: 6px 0 10px; }
+.tagline { max-width: 560px; color: #d3dde8; margin-bottom: 24px; }
+.btn { display: inline-block; padding: 11px 24px; margin: 0 10px 10px 0; border-radius: 6px; text-decoration: none; font-weight: 600; border: 2px solid transparent; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-outline { border-color: #fff; color: #fff; }
+.btn:hover { opacity: 0.85; }
+
+/* Sections */
+main section { padding: 64px 0; }
+.alt { background: var(--light); }
+h2 { color: var(--navy); font-size: 1.8rem; margin-bottom: 28px; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 8px; background: var(--accent); border-radius: 2px; }
+h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
+main p { margin-bottom: 12px; }
+main ul { padding-left: 20px; }
+
+/* Timeline (education and workshops) */
+.timeline { border-left: 3px solid var(--border); padding-left: 24px; }
+.timeline article { position: relative; margin-bottom: 24px; }
+.timeline article::before {
+  content: ""; position: absolute; left: -32px; top: 6px;
+  width: 13px; height: 13px; border-radius: 50%; background: var(--accent);
+}
+.date { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15,39,66,0.1); }
+main ul.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 10px; }
+.tags li { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; font-size: 0.9rem; }
+.status { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; background: #fdf0d5; color: #8a5a00; margin-bottom: 12px; }
+.status.done { background: #dcf3e4; color: #1d6b3a; }
+.subheading { margin: 36px 0 10px; }
+
+/* Contact and footer */
+.contact { text-align: center; }
+.contact h2::after { margin-left: auto; margin-right: auto; }
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0; }
+.contact-links a { border: 2px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 10px 20px; text-decoration: none; font-weight: 600; }
+.contact-links a:hover { background: var(--accent); color: #fff; }
+footer { background: var(--navy); color: #d3dde8; text-align: center; padding: 20px; font-size: 0.9rem; }
+
+/* Phones and small tablets */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 130px; }
+  .nav-inner { justify-content: center; }
+  nav { justify-content: center; gap: 6px 14px; }
+  .hero { padding: 48px 0; }
+  .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+  main section { padding: 44px 0; }
+}
